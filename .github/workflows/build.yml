@@ -1,0 +1,50 @@
+name: ISN Lexi Android Debug APK
+
+on:
+  push:
+    paths:
+      - 'app/**'
+      - '*.gradle.kts'
+      - 'settings.gradle.kts'
+      - '.github/workflows/android-debug.yml'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'cPanel uygulama adresi (sonunda / olabilir)'
+        required: false
+        default: 'https://YOUR-DOMAIN.example/isn-lexi/'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle kur ve önbellekle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Debug APK oluştur
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://YOUR-DOMAIN.example/isn-lexi/' }}
+        run: gradle --no-daemon --stacktrace -PbaseUrl="$BASE_URL" :app:assembleDebug
+
+      - name: APK artefact'ını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: isn-lexi-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
