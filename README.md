@@ -13,7 +13,7 @@ Bu klasör, cPanel üzerinde çalışan ISN Lexi PHP uygulamasını Android WebV
 4. İşlem tamamlanınca workflow’un **Artifacts** bölümünden `isn-lexi-debug-apk` dosyasını indirin.
 5. ZIP’i açın; içindeki `app-debug.apk` dosyasını Android telefona gönderip kurun.
 
-`base_url` girilmeden de APK üretilebilir. Bu durumda uygulama ilk açılışta adresi kullanıcıdan ister ve cihazda kaydeder.
+`base_url` girilmeden de APK üretilebilir. Bu durumda uygulama ilk açılışta `http://` veya `https://` adresini kullanıcıdan ister ve cihazda kaydeder. HTTPS kullanılması önerilir.
 
 ## Telefona kurulum
 
@@ -37,5 +37,5 @@ app/build/outputs/apk/debug/app-debug.apk
 
 - Debug APK imzası geliştirme/test içindir; Google Play yayını için ayrı release keystore gerekir.
 - cPanel tarafında HTTPS kullanılması önerilir.
-- `http://` adresleri Android güvenlik politikaları nedeniyle üretim kullanımına uygun değildir.
+- `http://` adresleri desteklenir; ancak canlı kullanımda HTTPS kullanılması önerilir.
 - Uygulama çevrimdışı PHP/MySQL çalıştırmaz; internet bağlantısı ve çalışan cPanel kurulumu gerekir.

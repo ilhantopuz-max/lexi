@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
         save.setOnClickListener(v -> {
             String url = normalizeUrl(urlInput.getText().toString());
             if (url == null) {
-                Toast.makeText(this, "Geçerli bir HTTPS cPanel adresi girin.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Geçerli bir http:// veya https:// cPanel adresi girin.", Toast.LENGTH_LONG).show();
                 return;
             }
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(URL_KEY, url).apply();
@@ -149,7 +149,7 @@ public class MainActivity extends Activity {
         if (!url.startsWith("http://") && !url.startsWith("https://")) url = "https://" + url;
         Uri uri = Uri.parse(url);
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
-        if (!scheme.equals("https") || uri.getHost() == null) return null;
+        if (!(scheme.equals("http") || scheme.equals("https")) || uri.getHost() == null) return null;
         return url.endsWith("/") ? url : url + "/";
     }
 
